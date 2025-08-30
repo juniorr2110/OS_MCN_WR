@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema OS - MCN Segurança & Comunicação</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            background: white;
+            color: var(--primary-color);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            text-align: left;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+        
+        .logo-text p {
+            font-size: 1rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            background-color: var(--light-color);
+            flex: 1;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .tab.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .checkbox-item input {
+            width: auto;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .radio-item input {
+            width: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--light-color);
+        }
+        
+        .btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+            transform: translateY(-2px);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+        }
+        
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+        
+        .os-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        
+        .os-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .os-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .os-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+        
+        .os-card p {
+            margin-bottom: 8px;
+            display: flex;
+        }
+        
+        .os-card .label {
+            font-weight: bold;
+            min-width: 120px;
+            color: var(--dark-color);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .status-aguardando {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .status-pronto {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .status-entregue {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .card-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .search-bar {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .import-export {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-label {
+            padding: 12px 18px;
+            background-color: var(--dark-color);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .file-label:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 6px;
+            color: white;
+            background-color: var(--success-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .notification.error {
+            background-color: var(--accent-color);
+        }
+        
+        .save-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .save-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .folder-select {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .folder-path {
+            padding: 8px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            flex: 1;
+            font-size: 14px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-text {
+                text-align: center;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+            
+            .import-export {
+                flex-direction: column;
+            }
+            
+            .save-options {
+                flex-direction: column;
+            }
+
+            .folder-select {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">OS</div>
+                <div class="logo-text">
+                    <h1>MCN</h1>
+                    <p>SEGURANÇA & COMUNICAÇÃO</p>
+                </div>
+            </div>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="nova-os">Nova OS</div>
+            <div class="tab" data-tab="listar-os">Gerenciar OS</div>
+            <div class="tab" data-tab="importar-exportar">Importar/Exportar OS</div>
+        </div>
+        
+        <div class="tab-content active" id="nova-os">
+            <h2>Nova Ordem de Serviço</h2>
+            <form id="os-form">
+                <div class="form-group">
+                    <label for="numero-os">NÚMERO DA OS:</label>
+                    <input type="text" id="numero-os" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="data-abertura">DATA ABERTURA:</label>
+                    <input type="date" id="data-abertura" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="status">STATUS:</label>
+                    <select id="status" required>
+                        <option value="">Selecione o status</option>
+                        <option value="aguardando">Aguardando Orçamento</option>
+                        <option value="pronto">Orçamento Pronto</option>
+                        <option value="entregue">Serviço Concluido</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tecnico">TÉCNICO RESPONSÁVEL:</label>
+                    <input type="text" id="tecnico" placeholder="Nome do técnico (opcional)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="modelo-radio">MODELO DO RÁDIO:</label>
+                    <input type="text" id="modelo-radio" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>TIPO DO RÁDIO:</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="tipo-vhf" name="tipo-radio" value="VHF" required>
+                            <label for="tipo-vhf">VHF</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="tipo-uhf" name="tipo-radio" value="UHF" required>
+                            <label for="tipo-uhf">UHF</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serial-radio">NÚMERO DE SÉRIE:</label>
+                    <input type="text" id="serial-radio" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cliente">CLIENTE:</label>
+                    <input type="text" id="cliente" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="problema">PROBLEMA RELATADO PELO CLIENTE:</label>
+                    <textarea id="problema" rows="4" required></textarea>
+                </div>
+                
+                <h3>ACESSÓRIOS QUE ACOMPANHAM O RÁDIO:</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ANTENA</th>
+                            <th>BATERIA</th>
+                            <th>FONE</th>
+                            <th>BASE</th>
+                            <th>CLIPE</th>
+                            <th>CAPA</th>
+                            <th>TAMPA</th>
+                            <th>FONTE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" id="antena"></td>
+                            <td><input type="checkbox" id="bateria"></td>
+                            <td><input type="checkbox" id="fone"></td>
+                            <td><input type="checkbox" id="base"></td>
+                            <td><input type="checkbox" id="clipe"></td>
+                            <td><input type="checkbox" id="capa"></td>
+                            <td><input type="checkbox" id="tampa"></td>
+                            <td><input type="checkbox" id="fonte"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>TROCA DE PEÇA:</h3>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-alto-falante">
+                        <label for="troca-alto-falante">Alto Falante</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-borracha-vedacao">
+                        <label for="troca-borracha-vedacao">Borracha de Vedação</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-borracha-ptt">
+                        <label for="troca-borracha-ptt">Borracha PTT</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-botao-canal">
+                        <label for="troca-botao-canal">Botão de Canal</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-botao-volume">
+                        <label for="troca-botao-volume">Botão de Volume</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-ci-amp-audio">
+                        <label for="troca-ci-amp-audio">C.I Amp de Audio</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-ci-potencia-rf">
+                        <label for="troca-ci-potencia-rf">C.I de Potencia RF</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-caixa-plastica">
+                        <label for="troca-caixa-plastica">Caixa Plástica</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-caixa-plastica-frontal">
+                        <label for="troca-caixa-plastica-frontal">Caixa Plástica Frontal</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-caixa-plastica-traseira">
+                        <label for="troca-caixa-plastica-traseira">Caixa Plástica Traseira</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-chave-canal">
+                        <label for="troca-chave-canal">Chave de Canal</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-chave-ptt">
+                        <label for="troca-chave-ptt">Chave de PTT</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-chave-rva">
+                        <label for="troca-chave-rva">Chave RVA</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-cnc-acc">
+                        <label for="troca-cnc-acc">CNC de ACC</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-cnc-antena">
+                        <label for="troca-cnc-antena">CNC de Antena</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-contato-bateria">
+                        <label for="troca-contato-bateria">Contato Bateria</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-display">
+                        <label for="troca-display">Display</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-feltro-af">
+                        <label for="troca-feltro-af">Feltro AF</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-memoria-eeprom">
+                        <label for="troca-memoria-eeprom">Memoria EEPROM</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-potenciometro">
+                        <label for="troca-potenciometro">Potenciômetro</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-teclado">
+                        <label for="troca-teclado">Teclado</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-trava-borracha-ptt">
+                        <label for="troca-trava-borracha-ptt">Trava Borracha PTT</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="troca-trava-bateria">
+                        <label for="troca-trava-bateria">Trava Da Bateria</label>
+                    </div>
+                </div>
+                
+                <h3>TROCA DE ACESSÓRIOS:</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>BATERIA</th>
+                            <th>CLIPE</th>
+                            <th>FONE</th>
+                            <th>FONTE</th>
+                            <th>ANTENA</th>
+                            <th>BASE</th>
+                            <th>TAMPA</th>
+                            <th>CAPA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" id="troca-bateria"></td>
+                            <td><input type="checkbox" id="troca-clipe"></td>
+                            <td><input type="checkbox" id="troca-fone"></td>
+                            <td><input type="checkbox" id="troca-fonte"></td>
+                            <td><input type="checkbox" id="troca-antena"></td>
+                            <td><input type="checkbox" id="troca-base"></td>
+                            <td><input type="checkbox" id="troca-tampa"></td>
+                            <td><input type="checkbox" id="troca-capa"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="form-group">
+                    <label for="observacoes">OBSERVAÇÕES:</label>
+                    <textarea id="observacoes" rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>FORMATO DE EXPORTAÇÃO AO SALVAR:</label>
+                    <div class="save-options">
+                        <div class="save-option">
+                            <input type="radio" id="save-pdf" name="save-format" value="pdf">
+                            <label for="save-pdf">PDF</label>
+                        </div>
+                        <div class="save-option">
+                            <input type="radio" id="save-bin" name="save-format" value="bin" checked>
+                            <label for="save-bin">BIN</label>
+                        </div>
+                        <div class="save-option">
+                            <input type="radio" id="save-both" name="save-format" value="both">
+                            <label for="save-both">Ambos</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button type="reset" class="btn btn-danger">Limpar</button>
+                    <button type="submit" class="btn btn-primary">Salvar OS</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="tab-content" id="listar-os">
+            <h2>Gerenciar Ordens de Serviço</h2>
+            
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Buscar por número OS, cliente, modelo ou serial...">
+                <button class="btn btn-primary" id="search-btn">Buscar</button>
+                <button class="btn btn-success" id="sync-folder-btn">🔄 Sincronizar Dados</button>
+            </div>
+            
+            <div class="os-list" id="os-list">
+                </div>
+        </div>
+        
+        <div class="tab-content" id="importar-exportar">
+            <h2>Importar e Exportar OS</h2>
+            
+            <div class="form-group">
+                <label>PASTA DE EXPORTAÇÃO:</label>
+                <div class="folder-select">
+                    <button class="btn btn-primary" id="select-folder-btn">Selecionar Pasta Padrão</button>
+                    <span id="folder-path" class="folder-path">Nenhuma pasta selecionada</span>
+                </div>
+                <p style="font-size: 14px; color: #666; margin-top: 8px;">Selecione uma pasta para salvar todas as exportações automaticamente no mesmo local. A pasta ficará salva para futuros acessos.</p>
+            </div>
+
+            <div class="import-export">
+                <input type="file" id="import-file" class="file-input" accept=".bin">
+                <label for="import-file" class="file-label">
+                    <span>📥</span> Importar OS (.bin)
+                </label>
+                
+                <button class="btn btn-success" id="export-all-btn">
+                    <span>📤</span> Exportar Todas as OSs (PDF e BIN)
+                </button>
+            </div>
+            
+            <p>Use esta seção para importar uma OS a partir de um arquivo .bin ou exportar todas as OSs para backup na pasta selecionada.</p>
+            
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Variável global para armazenar o manipulador do diretório de exportação
+        let exportDirectoryHandle = null;
+
+        // NOVO: Funções auxiliares para interagir com o IndexedDB
+        function getDb() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open('os-app-db', 1);
+                request.onerror = () => reject("Erro ao abrir o IndexedDB.");
+                request.onsuccess = () => resolve(request.result);
+                request.onupgradeneeded = event => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains('app-storage')) {
+                        db.createObjectStore('app-storage', { keyPath: 'id' });
+                    }
+                };
+            });
+        }
+
+        async function setInDb(key, value) {
+            const db = await getDb();
+            const tx = db.transaction('app-storage', 'readwrite');
+            const store = tx.objectStore('app-storage');
+            await store.put({ id: key, value: value });
+            return tx.complete;
+        }
+
+        async function getFromDb(key) {
+            const db = await getDb();
+            const tx = db.transaction('app-storage', 'readonly');
+            const store = tx.objectStore('app-storage');
+            const request = await store.get(key);
+            return request ? request.value : null;
+        }
+        
+        // NOVO: Função para verificar e solicitar permissão para um handle salvo
+        async function verifyPermission(handle) {
+            const options = { mode: 'readwrite' };
+            // Verifica se a permissão já foi concedida
+            if ((await handle.queryPermission(options)) === 'granted') {
+                return true;
+            }
+            // Solicita a permissão novamente
+            if ((await handle.requestPermission(options)) === 'granted') {
+                return true;
+            }
+            // O usuário não concedeu a permissão
+            return false;
+        }
+
+        // Função para converter camelCase para kebab-case
+        function camelToKebab(str) {
+            return str.replace(/([a-z0-9]|(?=[A-Z]))([A-Z])/g, '$1-$2').toLowerCase();
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            // NOVO: Tenta carregar o handle da pasta do IndexedDB ao iniciar
+            try {
+                const savedHandle = await getFromDb('exportDirectoryHandle');
+                if (savedHandle) {
+                    if (await verifyPermission(savedHandle)) {
+                        exportDirectoryHandle = savedHandle;
+                        const folderPathSpan = document.getElementById('folder-path');
+                        folderPathSpan.textContent = `Pasta salva: ${exportDirectoryHandle.name}`;
+                        showNotification('Pasta de exportação carregada com sucesso.');
+                    } else {
+                        showNotification('Pasta salva encontrada, mas precisa de permissão.', true);
+                        const folderPathSpan = document.getElementById('folder-path');
+                        folderPathSpan.textContent = `Pasta anterior: ${savedHandle.name} (permissão necessária)`;
+                    }
+                }
+            } catch (error) {
+                console.error("Não foi possível carregar a pasta salva:", error);
+            }
+
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('data-abertura').value = formattedDate;
+            
+            // Gerenciamento das abas
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(tc => tc.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    if (tabId === 'listar-os') {
+                        carregarOSs();
+                    }
+                });
+            });
+            
+            const osForm = document.getElementById('os-form');
+            osForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                salvarOS();
+            });
+            
+            const searchBtn = document.getElementById('search-btn');
+            searchBtn.addEventListener('click', buscarOSs);
+
+            const syncFolderBtn = document.getElementById('sync-folder-btn');
+            syncFolderBtn.addEventListener('click', sincronizarPasta);
+            
+            const exportAllBtn = document.getElementById('export-all-btn');
+            exportAllBtn.addEventListener('click', exportarTodasOSs);
+            
+            const importFile = document.getElementById('import-file');
+            importFile.addEventListener('change', importarOS);
+
+            // MODIFICADO: Botão para selecionar pasta agora também salva no IndexedDB
+            const selectFolderBtn = document.getElementById('select-folder-btn');
+            selectFolderBtn.addEventListener('click', async () => {
+                try {
+                    exportDirectoryHandle = await window.showDirectoryPicker();
+                    // Salva a referência da pasta no IndexedDB
+                    await setInDb('exportDirectoryHandle', exportDirectoryHandle); 
+                    
+                    const folderPathSpan = document.getElementById('folder-path');
+                    folderPathSpan.textContent = `Pasta selecionada: ${exportDirectoryHandle.name}`;
+                    showNotification('Pasta de exportação definida e salva com sucesso!');
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        showNotification('Não foi possível selecionar a pasta.', true);
+                    }
+                }
+            });
+            
+            carregarOSs();
+        });
+        
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification' + (isError ? ' error' : '');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        async function salvarOS() {
+            const tecnico = document.getElementById('tecnico').value.trim();
+            if (tecnico !== '' && tecnico.length < 2) {
+                showNotification('O nome do técnico deve ter pelo menos 2 caracteres', true);
+                return;
+            }
+            
+            const os = {
+                id: document.getElementById('numero-os').value,
+                dataAbertura: document.getElementById('data-abertura').value,
+                status: document.getElementById('status').value,
+                tecnico: tecnico,
+                modeloRadio: document.getElementById('modelo-radio').value,
+                tipoRadio: document.querySelector('input[name="tipo-radio"]:checked').value,
+                serialRadio: document.getElementById('serial-radio').value,
+                cliente: document.getElementById('cliente').value,
+                problema: document.getElementById('problema').value,
+                acessorios: {
+                    antena: document.getElementById('antena').checked,
+                    clipe: document.getElementById('clipe').checked,
+                    fone: document.getElementById('fone').checked,
+                    base: document.getElementById('base').checked,
+                    bateria: document.getElementById('bateria').checked,
+                    capa: document.getElementById('capa').checked,
+                    tampa: document.getElementById('tampa').checked,
+                    fonte: document.getElementById('fonte').checked
+                },
+                trocaPeca: {
+                    altoFalante: document.getElementById('troca-alto-falante').checked,
+                    borrachaVedacao: document.getElementById('troca-borracha-vedacao').checked,
+                    borrachaPtt: document.getElementById('troca-borracha-ptt').checked,
+                    botaoCanal: document.getElementById('troca-botao-canal').checked,
+                    botaoVolume: document.getElementById('troca-botao-volume').checked,
+                    ciAmpAudio: document.getElementById('troca-ci-amp-audio').checked,
+                    ciPotenciaRf: document.getElementById('troca-ci-potencia-rf').checked,
+                    caixaPlastica: document.getElementById('troca-caixa-plastica').checked,
+                    caixaPlasticaFrontal: document.getElementById('troca-caixa-plastica-frontal').checked,
+                    caixaPlasticaTraseira: document.getElementById('troca-caixa-plastica-traseira').checked,
+                    chaveCanal: document.getElementById('troca-chave-canal').checked,
+                    chavePtt: document.getElementById('troca-chave-ptt').checked,
+                    chaveRva: document.getElementById('troca-chave-rva').checked,
+                    cncAcc: document.getElementById('troca-cnc-acc').checked,
+                    cncAntena: document.getElementById('troca-cnc-antena').checked,
+                    contatoBateria: document.getElementById('troca-contato-bateria').checked,
+                    display: document.getElementById('troca-display').checked,
+                    feltroAf: document.getElementById('troca-feltro-af').checked,
+                    memoriaEeprom: document.getElementById('troca-memoria-eeprom').checked,
+                    potenciometro: document.getElementById('troca-potenciometro').checked,
+                    teclado: document.getElementById('troca-teclado').checked,
+                    travaBorrachaPtt: document.getElementById('troca-trava-borracha-ptt').checked,
+                    travaBateria: document.getElementById('troca-trava-bateria').checked
+                },
+                trocaAcessorios: {
+                    bateria: document.getElementById('troca-bateria').checked,
+                    clipe: document.getElementById('troca-clipe').checked,
+                    fone: document.getElementById('troca-fone').checked,
+                    fonte: document.getElementById('troca-fonte').checked,
+                    antena: document.getElementById('troca-antena').checked,
+                    base: document.getElementById('troca-base').checked,
+                    tampa: document.getElementById('troca-tampa').checked,
+                    capa: document.getElementById('troca-capa').checked
+                },
+                observacoes: document.getElementById('observacoes').value,
+                dataCriacao: new Date().toLocaleString('pt-BR')
+            };
+            
+            let ordensServico = JSON.parse(localStorage.getItem('ordensServico')) || [];
+            const existingIndex = ordensServico.findIndex(item => item.id === os.id);
+            
+            if (existingIndex !== -1) {
+                ordensServico[existingIndex] = os;
+                showNotification(`OS #${os.id} atualizada com sucesso!`);
+            } else {
+                ordensServico.push(os);
+                showNotification(`OS #${os.id} criada com sucesso!`);
+            }
+            
+            localStorage.setItem('ordensServico', JSON.stringify(ordensServico));
+            
+            const formato = document.querySelector('input[name="save-format"]:checked').value;
+            const nomeBase = `${os.serialRadio}_OS_${os.id}`;
+            
+            if (formato === 'pdf' || formato === 'both') {
+                await exportarPDF(os, nomeBase, true);
+            }
+            
+            if (formato === 'bin' || formato === 'both') {
+                await exportarOSBin(os, nomeBase, true);
+            }
+            
+            document.getElementById('os-form').reset();
+            
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('data-abertura').value = formattedDate;
+        }
+        
+        function carregarOSs() {
+            const osList = document.getElementById('os-list');
+            const ordensServico = JSON.parse(localStorage.getItem('ordensServico')) || [];
+            
+            if (ordensServico.length === 0) {
+                osList.innerHTML = '<p>Nenhuma OS cadastrada ainda.</p>';
+                return;
+            }
+            
+            osList.innerHTML = '';
+            // Ordenar por data de abertura para exibir as mais recentes primeiro
+            ordensServico.sort((a, b) => new Date(b.dataAbertura) - new Date(a.dataAbertura));
+
+            ordensServico.forEach(os => {
+                let statusClass = '';
+                let statusText = '';
+                
+                switch(os.status) {
+                    case 'aguardando': statusClass = 'status-aguardando'; statusText = 'Aguardando Orçamento'; break;
+                    case 'pronto': statusClass = 'status-pronto'; statusText = 'Orçamento Pronto'; break;
+                    case 'entregue': statusClass = 'status-entregue'; statusText = 'Serviço Concluido'; break;
+                }
+                
+                const osCard = document.createElement('div');
+                osCard.className = 'os-card';
+                osCard.innerHTML = `
+                    <h3>OS #${os.id}</h3>
+                    <p><span class="label">Cliente:</span> ${os.cliente}</p>
+                    <p><span class="label">Modelo:</span> ${os.modeloRadio} (${os.tipoRadio})</p>
+                    <p><span class="label">Serial:</span> ${os.serialRadio}</p>
+                    <p><span class="label">Data Abertura:</span> ${new Date(os.dataAbertura).toLocaleDateString('pt-BR', {timeZone: 'UTC'})}</p>
+                    ${os.tecnico ? `<p><span class="label">Técnico:</span> ${os.tecnico}</p>` : ''}
+                    <p><span class="label">Status:</span> <span class="status-badge ${statusClass}">${statusText}</span></p>
+                    <div class="card-actions">
+                        <button class="btn btn-primary" onclick="visualizarOS('${os.id}')">Visualizar</button>
+                        <button class="btn btn-warning" onclick="editarOS('${os.id}')">Editar</button>
+                        <button class="btn btn-success" onclick="exportarOSIndividual('${os.id}')">Exportar</button>
+                        <button class="btn btn-danger" onclick="excluirOS('${os.id}')">Excluir</button>
+                    </div>
+                `;
+                osList.appendChild(osCard);
+            });
+        }
+        
+        function buscarOSs() {
+            const termo = document.getElementById('search-input').value.toLowerCase();
+            const ordensServico = JSON.parse(localStorage.getItem('ordensServico')) || [];
+            const osList = document.getElementById('os-list');
+            
+            if (ordensServico.length === 0) {
+                osList.innerHTML = '<p>Nenhuma OS cadastrada ainda.</p>';
+                return;
+            }
+            
+            const resultados = ordensServico.filter(os => 
+                os.id.toLowerCase().includes(termo) || 
+                os.cliente.toLowerCase().includes(termo) || 
+                os.modeloRadio.toLowerCase().includes(termo) || 
+                os.serialRadio.toLowerCase().includes(termo)
+            );
+            
+            if (resultados.length === 0) {
+                osList.innerHTML = '<p>Nenhuma OS encontrada.</p>';
+                return;
+            }
+            
+            osList.innerHTML = '';
+            resultados.forEach(os => {
+                 let statusClass = '';
+                let statusText = '';
+                switch(os.status) {
+                    case 'aguardando': statusClass = 'status-aguardando'; statusText = 'Aguardando Orçamento'; break;
+                    case 'pronto': statusClass = 'status-pronto'; statusText = 'Orçamento Pronto'; break;
+                    case 'entregue': statusClass = 'status-entregue'; statusText = 'Serviço Concluido'; break;
+                }
+                const osCard = document.createElement('div');
+                osCard.className = 'os-card';
+                osCard.innerHTML = `
+                    <h3>OS #${os.id}</h3>
+                    <p><span class="label">Cliente:</span> ${os.cliente}</p>
+                    <p><span class="label">Modelo:</span> ${os.modeloRadio} (${os.tipoRadio})</p>
+                    <p><span class="label">Serial:</span> ${os.serialRadio}</p>
+                    <p><span class="label">Data Abertura:</span> ${new Date(os.dataAbertura).toLocaleDateString('pt-BR', {timeZone: 'UTC'})}</p>
+                    ${os.tecnico ? `<p><span class="label">Técnico:</span> ${os.tecnico}</p>` : ''}
+                    <p><span class="label">Status:</span> <span class="status-badge ${statusClass}">${statusText}</span></p>
+                    <div class="card-actions">
+                        <button class="btn btn-primary" onclick="visualizarOS('${os.id}')">Visualizar</button>
+                        <button class="btn btn-warning" onclick="editarOS('${os.id}')">Editar</button>
+                        <button class="btn btn-success" onclick="exportarOSIndividual('${os.id}')">Exportar</button>
+                        <button class="btn btn-danger" onclick="excluirOS('${os.id}')">Excluir</button>
+                    </div>
+                `;
+                osList.appendChild(osCard);
+            });
+        }
+        
+        function visualizarOS(id) {
+            const os = (JSON.parse(localStorage.getItem('ordensServico')) || []).find(o => o.id === id);
+            if (!os) {
+                showNotification('OS não encontrada!', true);
+                return;
+            }
+            
+            let statusText = '';
+            switch(os.status) {
+                case 'aguardando': statusText = 'Aguardando Orçamento'; break;
+                case 'pronto': statusText = 'Orçamento Pronto'; break;
+                case 'entregue': statusText = 'Serviço Concluido'; break;
+            }
+            
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center; z-index: 1000;';
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = 'background-color: white; padding: 25px; border-radius: 8px; max-width: 90%; max-height: 90%; overflow: auto; width: 800px;';
+            
+            let content = `<h2 style="color: var(--primary-color); text-align: center; margin-bottom: 20px;">ORDEM DE SERVIÇO #${os.id}</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                    <div><p><strong>Data de Abertura:</strong> ${new Date(os.dataAbertura).toLocaleDateString('pt-BR', {timeZone: 'UTC'})}</p><p><strong>Status:</strong> ${statusText}</p><p><strong>Modelo do Rádio:</strong> ${os.modeloRadio}</p><p><strong>Tipo do Rádio:</strong> ${os.tipoRadio}</p></div>
+                    <div><p><strong>Número de Série:</strong> ${os.serialRadio}</p><p><strong>Cliente:</strong> ${os.cliente}</p>${os.tecnico ? `<p><strong>Técnico:</strong> ${os.tecnico}</p>` : ''}<p><strong>Data de Criação:</strong> ${os.dataCriacao}</p></div>
+                </div>
+                <p><strong>Problema Relatado:</strong> ${os.problema}</p>`;
+            
+            const accessories = Object.entries(os.acessorios).filter(([,v]) => v).map(([k]) => `<li>${k.charAt(0).toUpperCase() + k.slice(1)}</li>`).join('');
+            if (accessories) content += `<h3 style="margin-top: 20px; color: var(--primary-color);">Acessórios que Acompanham o Rádio:</h3><ul style="columns: 2;">${accessories}</ul>`;
+            
+            const parts = Object.entries(os.trocaPeca).filter(([,v]) => v).map(([k]) => `<li>${k.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}</li>`).join('');
+            if (parts) content += `<h3 style="margin-top: 20px; color: var(--primary-color);">Troca de Peça:</h3><ul style="columns: 2;">${parts}</ul>`;
+            
+            const swappedAccessories = Object.entries(os.trocaAcessorios).filter(([,v]) => v).map(([k]) => `<li>${k.charAt(0).toUpperCase() + k.slice(1)}</li>`).join('');
+            if (swappedAccessories) content += `<h3 style="margin-top: 20px; color: var(--primary-color);">Troca de Acessórios:</h3><ul style="columns: 2;">${swappedAccessories}</ul>`;
+            
+            if (os.observacoes) content += `<h3 style="margin-top: 20px; color: var(--primary-color);">Observações:</h3><p>${os.observacoes}</p>`;
+            
+            content += `<div style="margin-top: 25px; text-align: right;"><button onclick="this.parentElement.parentElement.parentElement.remove()" class="btn btn-primary">Fechar</button></div>`;
+            
+            modalContent.innerHTML = content;
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+            modal.addEventListener('click', e => { if (e.target === modal) document.body.removeChild(modal); });
+        }
+        
+        function editarOS(id) {
+            const os = (JSON.parse(localStorage.getItem('ordensServico')) || []).find(o => o.id === id);
+            if (!os) {
+                showNotification('OS não encontrada!', true);
+                return;
+            }
+            
+            document.getElementById('numero-os').value = os.id;
+            document.getElementById('data-abertura').value = os.dataAbertura;
+            document.getElementById('status').value = os.status;
+            document.getElementById('tecnico').value = os.tecnico || '';
+            document.getElementById('modelo-radio').value = os.modeloRadio;
+            document.getElementById(os.tipoRadio === 'VHF' ? 'tipo-vhf' : 'tipo-uhf').checked = true;
+            document.getElementById('serial-radio').value = os.serialRadio;
+            document.getElementById('cliente').value = os.cliente;
+            document.getElementById('problema').value = os.problema;
+            document.getElementById('observacoes').value = os.observacoes || '';
+            
+            Object.entries(os.acessorios).forEach(([key, value]) => { document.getElementById(key).checked = value; });
+            
+            Object.entries(os.trocaPeca).forEach(([key, value]) => {
+                const checkboxId = 'troca-' + camelToKebab(key);
+                const checkbox = document.getElementById(checkboxId);
+                if (checkbox) checkbox.checked = value;
+            });
+            
+            Object.entries(os.trocaAcessorios).forEach(([key, value]) => {
+                const checkboxId = 'troca-' + key;
+                if (document.getElementById(checkboxId)) document.getElementById(checkboxId).checked = value;
+            });
+            
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.querySelector('[data-tab="nova-os"]').classList.add('active');
+            document.getElementById('nova-os').classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showNotification(`Editando OS #${os.id}. Faça as alterações e clique em "Salvar OS".`);
+        }
+
+        function generatePdfContent(os) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            let statusText = '';
+            switch(os.status) {
+                case 'aguardando': statusText = 'Aguardando Orçamento'; break;
+                case 'pronto': statusText = 'Orçamento Pronto'; break;
+                case 'entregue': statusText = 'Serviço Concluido'; break;
+            }
+
+            doc.setFillColor(44, 62, 80);
+            doc.rect(0, 0, 220, 30, 'F');
+            doc.setFontSize(20);
+            doc.setTextColor(255, 255, 255);
+            doc.text('MCN SEGURANÇA & COMUNICAÇÃO', 105, 15, { align: 'center' });
+            
+            doc.setFontSize(16);
+            doc.setTextColor(0, 0, 0);
+            doc.text(`ORDEM DE SERVIÇO #${os.id}`, 105, 45, { align: 'center' });
+            
+            doc.setFontSize(12);
+            let yPosition = 60;
+            const addLine = (text) => { doc.text(text, 20, yPosition); yPosition += 8; };
+            
+            addLine(`Data de Abertura: ${new Date(os.dataAbertura).toLocaleDateString('pt-BR', {timeZone: 'UTC'})}`);
+            addLine(`Status: ${statusText}`);
+            if (os.tecnico) addLine(`Técnico: ${os.tecnico}`);
+            addLine(`Modelo do Rádio: ${os.modeloRadio} (${os.tipoRadio})`);
+            addLine(`Número de Série: ${os.serialRadio}`);
+            addLine(`Cliente: ${os.cliente}`);
+            addLine(`Data de Criação: ${os.dataCriacao}`);
+            yPosition += 4;
+            
+            doc.setFont(undefined, 'bold');
+            doc.text('Problema Relatado:', 20, yPosition);
+            yPosition += 7;
+            doc.setFont(undefined, 'normal');
+            const problemaLines = doc.splitTextToSize(os.problema, 170);
+            doc.text(problemaLines, 20, yPosition);
+            yPosition += (problemaLines.length * 5) + 5;
+
+            const drawList = (title, items) => {
+                const filteredItems = Object.entries(items).filter(([,v]) => v).map(([k]) => {
+                    return k.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+                });
+                if (filteredItems.length > 0) {
+                    doc.setFont(undefined, 'bold');
+                    doc.text(title, 20, yPosition);
+                    yPosition += 7;
+                    doc.setFont(undefined, 'normal');
+                    filteredItems.forEach(item => {
+                        if (yPosition > 280) { doc.addPage(); yPosition = 20; }
+                        doc.text(`• ${item}`, 25, yPosition);
+                        yPosition += 6;
+                    });
+                    yPosition += 5;
+                }
+            };
+            
+            drawList('Acessórios que Acompanham o Rádio:', os.acessorios);
+            drawList('Troca de Peça:', os.trocaPeca);
+            drawList('Troca de Acessórios:', os.trocaAcessorios);
+
+            if (os.observacoes) {
+                if (yPosition > 260) { doc.addPage(); yPosition = 20; }
+                doc.setFont(undefined, 'bold');
+                doc.text('Observações:', 20, yPosition);
+                yPosition += 7;
+                doc.setFont(undefined, 'normal');
+                const obsLines = doc.splitTextToSize(os.observacoes, 170);
+                doc.text(obsLines, 20, yPosition);
+            }
+            
+            return doc;
+        }
+        
+        async function exportarPDF(os, nomeBase, isAutoSave = false) {
+            if (!os) return;
+            const doc = generatePdfContent(os);
+            
+            try {
+                if (isAutoSave && exportDirectoryHandle) {
+                    const pdfBlob = doc.output('blob');
+                    const fileHandle = await exportDirectoryHandle.getFileHandle(`${nomeBase}.pdf`, { create: true });
+                    const writable = await fileHandle.createWritable();
+                    await writable.write(pdfBlob);
+                    await writable.close();
+                } else {
+                    doc.save(`${nomeBase}.pdf`);
+                    if (!isAutoSave) showNotification('PDF exportado com sucesso!', false);
+                }
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                    console.error('Erro ao exportar PDF:', err);
+                    showNotification('Erro ao exportar PDF.', true);
+                }
+            }
+        }
+        
+        async function exportarOSBin(os, nomeBase, isAutoSave = false) {
+            if (!os) return;
+            const data = JSON.stringify(os, null, 2);
+            
+            try {
+                if (isAutoSave && exportDirectoryHandle) {
+                    const fileHandle = await exportDirectoryHandle.getFileHandle(`${nomeBase}.bin`, { create: true });
+                    const writable = await fileHandle.createWritable();
+                    await writable.write(data);
+                    await writable.close();
+                } else {
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' }));
+                    a.download = `${nomeBase}.bin`;
+                    a.click();
+                    URL.revokeObjectURL(a.href);
+                    if (!isAutoSave) showNotification('BIN exportado com sucesso!', false);
+                }
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                    console.error('Erro ao exportar BIN:', err);
+                    showNotification('Erro ao exportar BIN.', true);
+                }
+            }
+        }
+        
+        async function exportarOSIndividual(id) {
+            const os = (JSON.parse(localStorage.getItem('ordensServico')) || []).find(o => o.id === id);
+            if (!os) {
+                showNotification('OS não encontrada!', true);
+                return;
+            }
+            
+            const nomeBase = `${os.serialRadio}_OS_${os.id}`;
+            const formato = prompt("Escolha o formato de exportação:\n1 - PDF\n2 - BIN\n3 - Ambos", "3");
+            
+            if (formato === null) return;
+            if (formato === "1" || formato === "3") await exportarPDF(os, nomeBase, false);
+            if (formato === "2" || formato === "3") await exportarOSBin(os, nomeBase, false);
+        }
+        
+        async function exportarTodasOSs() {
+            if (!exportDirectoryHandle) {
+                showNotification('Por favor, selecione uma pasta de exportação primeiro na aba "Importar/Exportar OS".', true);
+                return;
+            }
+
+            const ordensServico = JSON.parse(localStorage.getItem('ordensServico')) || [];
+            if (ordensServico.length === 0) {
+                showNotification('Não há OSs para exportar!', true);
+                return;
+            }
+
+            let count = 0;
+            for (const os of ordensServico) {
+                try {
+                    const nomeBase = `${os.serialRadio}_OS_${os.id}`;
+                    
+                    const doc = generatePdfContent(os);
+                    const pdfBlob = doc.output('blob');
+                    const pdfFileHandle = await exportDirectoryHandle.getFileHandle(`${nomeBase}.pdf`, { create: true });
+                    const pdfWritable = await pdfFileHandle.createWritable();
+                    await pdfWritable.write(pdfBlob);
+                    await pdfWritable.close();
+
+                    const binData = JSON.stringify(os, null, 2);
+                    const binFileHandle = await exportDirectoryHandle.getFileHandle(`${nomeBase}.bin`, { create: true });
+                    const binWritable = await binFileHandle.createWritable();
+                    await binWritable.write(binData);
+                    await binWritable.close();
+                    
+                    count++;
+                } catch (err) {
+                    console.error(`Erro ao exportar OS #${os.id}:`, err);
+                    showNotification(`Erro ao exportar OS #${os.id}.`, true);
+                }
+            }
+            showNotification(`${count} OS(s) exportada(s) com sucesso para a pasta selecionada!`);
+        }
+        
+        function importarOS(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    let ordensServico = JSON.parse(localStorage.getItem('ordensServico')) || [];
+                    
+                    const processOS = (os) => {
+                        const existingIndex = ordensServico.findIndex(item => item.id === os.id);
+                        if (existingIndex !== -1) {
+                            ordensServico[existingIndex] = os;
+                        } else {
+                            ordensServico.push(os);
+                        }
+                    };
+
+                    if (Array.isArray(importedData)) {
+                        importedData.forEach(processOS);
+                        showNotification(`${importedData.length} OS(s) importada(s) com sucesso!`);
+                    } else {
+                        processOS(importedData);
+                        showNotification(`OS #${importedData.id} importada com sucesso!`);
+                    }
+                    
+                    localStorage.setItem('ordensServico', JSON.stringify(ordensServico));
+                    event.target.value = '';
+                    carregarOSs();
+                    
+                } catch (error) {
+                    showNotification('Erro ao importar. Verifique se o arquivo .bin é válido.', true);
+                    console.error(error);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        async function sincronizarPasta() {
+            if (!exportDirectoryHandle) {
+                showNotification('Por favor, selecione uma pasta de exportação primeiro na aba "Importar/Exportar OS".', true);
+                return;
+            }
+
+            showNotification('Sincronizando com a pasta selecionada...');
+            let ordensServico = JSON.parse(localStorage.getItem('ordensServico')) || [];
+            const osMap = new Map(ordensServico.map(os => [os.id, os]));
+            let filesProcessed = 0;
+
+            try {
+                for await (const entry of exportDirectoryHandle.values()) {
+                    if (entry.kind === 'file' && entry.name.endsWith('.bin')) {
+                        const file = await entry.getFile();
+                        const fileContent = await file.text();
+                        
+                        try {
+                            const osData = JSON.parse(fileContent);
+                            if (osData && osData.id) {
+                                osMap.set(osData.id, osData);
+                                filesProcessed++;
+                            }
+                        } catch (parseError) {
+                            console.error(`Erro ao processar o arquivo ${entry.name}:`, parseError);
+                        }
+                    }
+                }
+
+                const updatedOSs = Array.from(osMap.values());
+                localStorage.setItem('ordensServico', JSON.stringify(updatedOSs));
+
+                carregarOSs();
+                showNotification(`${filesProcessed} arquivos .bin processados. Sincronização concluída!`);
+
+            } catch (err) {
+                console.error('Erro durante a sincronização:', err);
+                showNotification('Ocorreu um erro durante a sincronização.', true);
+            }
+        }
+        
+        function excluirOS(id) {
+            if (!confirm(`Tem certeza que deseja excluir a OS #${id}?`)) return;
+            
+            let ordensServico = (JSON.parse(localStorage.getItem('ordensServico')) || []).filter(os => os.id !== id);
+            localStorage.setItem('ordensServico', JSON.stringify(ordensServico));
+            
+            showNotification(`OS #${id} excluída com sucesso!`);
+            carregarOSs();
+        }
+    </script>
+
+ <footer class="footer-footprint">
+        <style>
+            .footer-footprint {
+                background:  --primary-color:
+                color: #f1f1f1;
+                text-align: center;
+                padding: 20px 10px;
+                font-family: Arial, sans-serif;
+            }
+
+            .footer-footprint .footer-content {
+                max-width: 600px;
+                margin: auto;
+            }
+
+            .footer-footprint .developer {
+                display: block;
+                margin-bottom: 10px;
+                font-size: 14px;
+                color: #ccc;
+            }
+
+            .footer-footprint .contact-info {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .footer-footprint .icon-link {
+                color: #f1f1f1;
+                text-decoration: none;
+                font-size: 14px;
+                transition: color 0.3s;
+            }
+
+            .footer-footprint .icon-link:hover {
+                color: #1abc9c;
+            }
+
+            .footer-footprint i {
+                margin-right: 6px;
+            }
+        </style>
+
+        <div class="footer-content">
+            <span class="developer">
+                <i class="fas fa-code"></i> Desenvolvido por Eng. Wellington Rodrigues
+            </span>
+            <div class="contact-info">
+                <a href="https://wa.me/5585992988611" class="icon-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsAPP
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
